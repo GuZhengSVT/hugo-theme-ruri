@@ -17,7 +17,7 @@ function bindDialog(dialog){
 function modal(title){
  const d=document.createElement('dialog');d.className='media-dialog';d.dataset.featureDialog='';
  const head=document.createElement('header'),h=document.createElement('strong'),close=document.createElement('button');
- h.id='media-dialog-title';h.textContent=title;d.setAttribute('aria-labelledby',h.id);close.type='button';close.textContent='×';close.setAttribute('aria-label',label(6));close.dataset.close='';head.append(h,close);d.append(head);$('#page-shell').append(d);bindDialog(d);d.addEventListener('close',()=>d.remove());return d;
+ h.id='media-dialog-title';h.textContent=title;d.setAttribute('aria-labelledby',h.id);close.type='button';close.className='card-dialog-close';close.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';close.setAttribute('aria-label',label(6));close.dataset.close='';head.append(h,close);d.append(head);$('#page-shell').append(d);bindDialog(d);d.addEventListener('close',()=>d.remove());return d;
 }
 function qrLibrary(){
  if(window.QRCode)return Promise.resolve(window.QRCode);
@@ -151,16 +151,23 @@ function initSeason(){
 }
 function initWinterSnow(){
   for(const layer of document.querySelectorAll('.winter-snow')){
+    const bokeh=layer.classList.contains('winter-snow--bokeh');
     const crystals=layer.classList.contains('winter-snow--crystals');
     function scatter(flake){
-      const size=crystals ? 26+Math.random()*46 : 1.5+Math.random()*3;
+      const size=bokeh ? 55+Math.random()*70 : crystals ? 22+Math.random()*34 : 2+Math.random()*2.5;
+      const opacity=bokeh ? 0.28+Math.random()*0.37 : crystals ? 0.14+Math.random()*0.18 : 0.28+Math.random()*0.34;
+      const drift=bokeh ? (Math.random()-0.5)*64 : crystals ? (Math.random()-0.5)*56 : (Math.random()-0.5)*40;
+      const spin=crystals ? (Math.random()<0.5?-1:1)*(70+Math.random()*90) : 0;
       flake.style.left=(Math.random()*100)+'%';
-      flake.style.setProperty('--flake-size',size+'px');
+      flake.style.setProperty('--flake-size',size.toFixed(1)+'px');
+      flake.style.setProperty('--flake-opacity',opacity.toFixed(2));
+      flake.style.setProperty('--drift-x',drift.toFixed(1)+'px');
+      flake.style.setProperty('--spin',spin.toFixed(0)+'deg');
     }
     for(const flake of layer.children){
-      const seconds=crystals ? 26+Math.random()*15 : 14+Math.random()*10;
-      flake.style.animationDuration=seconds+'s';
-      flake.style.animationDelay=(-Math.random()*seconds)+'s';
+      const seconds=bokeh ? 34+Math.random()*18 : crystals ? 24+Math.random()*18 : 12+Math.random()*10;
+      flake.style.animationDuration=seconds.toFixed(1)+'s';
+      flake.style.animationDelay=(-Math.random()*seconds).toFixed(1)+'s';
       scatter(flake);
     }
     // Reuse the flake when its fall wraps above the viewport.

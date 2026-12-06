@@ -5,8 +5,8 @@
 {{ $enabled := and $waline.enable $waline.serverURL (ne .Params.comments false) }}
 <section id="comments" class="moments" aria-labelledby="moments-title">
   <header class="moments-heading">
-    <div><h1 id="moments-title" data-pagefind-meta="title">{{ .Title }}</h1><div class="moments-intro" data-pagefind-body>{{ .Content }}</div></div>
-    {{ if $enabled }}<button type="button" class="moments-write" aria-haspopup="dialog">＋ {{ i18n "moments_write" }}</button>{{ end }}
+    <div><p class="eyebrow">MOMENTS</p><h1 id="moments-title" data-pagefind-meta="title">{{ .Title }}</h1><div class="moments-intro" data-pagefind-body>{{ .Content }}</div></div>
+    {{ if $enabled }}<button type="button" class="moments-write" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>{{ i18n "moments_write" }}</span></button>{{ end }}
   </header>
   {{ if $enabled }}
     {{ $pageSize := $waline.pageSize | default 10 }}

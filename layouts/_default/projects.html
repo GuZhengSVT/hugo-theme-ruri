@@ -3,6 +3,7 @@
 <link rel="stylesheet" href="{{ $style.RelPermalink }}">
 <section class="projects-page" aria-labelledby="projects-title">
   <header class="projects-heading">
+    <p class="eyebrow">PROJECTS</p>
     <h1 id="projects-title" data-pagefind-meta="title">{{ .Title }}</h1>
     {{ with .Description }}<p>{{ . }}</p>{{ end }}
   </header>
@@ -19,7 +20,7 @@
           {{ end }}
         {{ end }}
         <div class="project-card-body">
-          <h2><button type="button" class="project-open" aria-haspopup="dialog" aria-controls="{{ $id }}">{{ .Title }} <span aria-hidden="true">→</span></button></h2>
+          <h2><button type="button" class="project-open" aria-haspopup="dialog" aria-controls="{{ $id }}">{{ .Title }} <span aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></button></h2>
           <div class="prose project-intro">{{ if .Params.intro }}{{ .RenderString (dict "display" "block") .Params.intro }}{{ else }}{{ .Summary }}{{ end }}</div>
           {{ with .Params.links }}
             <footer class="project-links">

@@ -2,7 +2,10 @@
 {{ $css := resources.Get "friends.css" | resources.Copy "assets/css/friends.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">
 <div class="friends-page">
-  <h1 id="friends-title" data-pagefind-meta="title">{{ .Title }}</h1>
+  <header class="friends-heading">
+    <p class="eyebrow">FRIENDS</p>
+    <h1 id="friends-title" data-pagefind-meta="title">{{ .Title }}</h1>
+  </header>
   {{ if or .Params.friendGroups .Params.resourceHeading }}
   {{ $label := .Params.friendsHeading | default .Title }}
   <section class="friends-directory" id="{{ $label | anchorize }}" aria-label="{{ $label }}" data-pagefind-body>

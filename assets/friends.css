@@ -3,19 +3,35 @@
   --friend-gap: 16px;
   --friend-step: calc(var(--friend-width) + var(--friend-gap));
 }
-.friends-page > h1, .friends-directory, .friends-guide {
+.friends-heading, .friends-directory, .friends-guide {
   /* Fit whole columns so the headings and cards share the same left edge. */
   max-width: max(var(--friend-width), round(down, 100% + var(--friend-gap), var(--friend-step)) - var(--friend-gap));
   margin-inline: auto;
 }
-.friends-page h1 { margin-block: 0 24px; font-size: clamp(1.85rem, 4vw, 2.8rem); }
-.friends-section { margin-bottom: 26px; }
+.friends-heading {
+  padding-bottom: 18px;
+  margin-bottom: 26px;
+  border-bottom: 1px solid var(--line);
+}
+.friends-heading .eyebrow { margin-bottom: 6px; }
+.friends-heading h1 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: clamp(1.85rem, 3.6vw, 2.5rem);
+  margin: 0;
+}
+.friends-section { margin-bottom: 28px; }
 .friends-section h2, :is(.friend-resources, .friend-details) > summary {
   display: flex;
   align-items: center;
-  font-size: 1.2rem;
+  font-size: 1.15rem;
 }
-.friends-section h2 { margin: 0 0 14px; color: var(--ink); }
+.friends-section h2 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  margin: 0 0 14px;
+  color: var(--ink);
+}
 .friends-section h2::after, :is(.friend-resources, .friend-details) > summary::after {
   content: "";
   flex: 1;
@@ -24,7 +40,7 @@
   background: var(--line);
 }
 :is(.friend-resources, .friend-details) > summary {
-  padding: 10px 0;
+  padding: 12px 0;
   color: var(--accent);
   font-weight: 600;
   list-style: none;
@@ -34,7 +50,8 @@
   content: "";
   border-block: .3em solid transparent;
   border-inline-start: .55em solid currentColor;
-  margin-inline-end: .3em;
+  margin-inline-end: .45em;
+  transition: transform .16s ease;
 }
 :is(.friend-resources, .friend-details)[open] > summary::before { transform: rotate(90deg); }
 .friend-resources[open] > summary { margin-bottom: 14px; }
@@ -52,19 +69,20 @@
   break-inside: avoid;
   width: min(100%, var(--friend-width));
   margin-bottom: var(--friend-gap);
-  padding: 17px 18px;
-  border: 1px solid color-mix(in srgb, var(--accent) 34%, var(--line));
-  border-radius: 14px;
-  background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%),
-    color-mix(in srgb, var(--paper) 72%, transparent);
-  box-shadow: inset 3px 0 color-mix(in srgb, var(--accent) 65%, transparent), 0 3px 12px color-mix(in srgb, var(--ink) 6%, transparent);
-  transition: border-color .16s, box-shadow .16s;
+  padding: 18px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  background: var(--card-glass);
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  box-shadow: inset 0 1px 0 var(--surface-highlight), var(--shadow-sm);
+  transition: border-color .18s ease, background-color .18s ease, box-shadow .18s ease, transform .18s ease;
 }
 .friends-page .friend-card:is(:hover, :focus-visible) {
-  border-color: var(--accent);
-  background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 19%, transparent), transparent 78%),
-    color-mix(in srgb, var(--paper) 82%, transparent);
-  box-shadow: inset 3px 0 var(--accent), 0 4px 16px color-mix(in srgb, var(--accent) 16%, transparent);
+  border-color: var(--accent-line);
+  background: var(--card-glass-hover);
+  box-shadow: inset 0 1px 0 var(--surface-highlight), var(--shadow-hover);
+  transform: translateY(-2px);
 }
 .friends-page .friend-identity { display: flex; align-items: center; gap: 12px; width: 100%; }
 .friend-identity > div { min-width: 0; overflow-wrap: anywhere; }
@@ -75,19 +93,31 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: var(--tint);
+  border: 1px solid var(--line);
+  background: var(--accent-soft);
   color: var(--accent);
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   font-weight: 650;
+  overflow: hidden;
 }
 .friends-page .friend-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; background: var(--tint); }
-.friends-page .friend-card strong { font-size: 1.04rem; color: var(--accent); }
+.friends-page .friend-card strong { font-size: 1.02rem; color: var(--ink); transition: color .16s ease; }
+.friends-page .friend-card:is(:hover, :focus-visible) strong { color: var(--accent); }
 .friends-page .friend-card small { display: block; margin-top: 2px; color: var(--muted); font-size: .77rem; }
-.friends-page .friend-card p { margin: 0; color: var(--ink); font-size: .92rem; line-height: 1.65; }
+.friends-page .friend-card p { margin: 0; color: var(--ink-secondary); font-size: .9rem; line-height: 1.65; }
 .friends-page .comments { max-width: 800px; margin-inline: auto; }
 .friends-guide { margin-top: 32px; }
-.friend-details .prose { padding: 0 4px 15px; }
+.friend-details {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+  padding: 4px 18px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-xs);
+}
+.friend-details .prose { padding: 0 2px 14px; font-size: 14.5px; }
 .friend-details .prose > :last-child { margin-bottom: 0; }
 @media (prefers-reduced-motion: reduce) {
   .friends-page .friend-card { transition: none; }
+  .friends-page .friend-card:is(:hover, :focus-visible) { transform: none; }
 }

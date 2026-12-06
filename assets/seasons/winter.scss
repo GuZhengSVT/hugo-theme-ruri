@@ -1,94 +1,182 @@
 .tools > #season-toggle[hidden],
 :root[data-season=classic] .winter-snow,
 :root[data-season=classic] .hero-image[data-winter-only] { display: none; }
+
 #season-toggle[aria-pressed=true] {
   color: var(--accent);
-  background: var(--tint);
-  border-radius: 50%;
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 24%, transparent);
 }
 
 @mixin winter-night {
-  --night-bg: #1c282e;
-  --night-paper: #243239;
-  --night-tint: #2b3b42;
-  --night-line: #41555b;
-  --night-ink: #d1d7d5;
-  --night-muted: #a6b5b8;
-  --night-accent: #a0c3b5;
-  --night-selection: #3c555b;
-  --night-rose: #caa8b5;
-  --night-blue: #a4c2d2;
-  --night-sand: #d7c39f;
-  --night-lilac: #bcb1d2;
-  --night-clay: #d9ab99;
+  color-scheme: dark;
+  --bg: #0b1220;
+  --paper: #111c2e;
+  --tint: #17253b;
+  --tint-hover: #1e304c;
+  --surface-glass: rgb(17 28 46 / 0.72);
+  --card-glass: rgb(18 31 52 / 0.54);
+  --card-glass-hover: rgb(26 44 72 / 0.72);
+  --glass-border: rgb(160 215 248 / 0.18);
+  --surface-highlight: rgb(200 236 255 / 0.085);
+  --line: #233750;
+  --line-strong: #345072;
+  --ink: #e6f0fa;
+  --ink-secondary: #bed2e8;
+  --muted: #8ea6c2;
+  --eyebrow-color: var(--accent);
+  --accent: #84d2f0;
+  --accent-hover: #a8e2f8;
+  --accent-contrast: #091321;
+  --accent-soft: color-mix(in srgb, var(--accent) 14%, var(--paper));
+  --accent-line: color-mix(in srgb, var(--accent) 48%, var(--line));
+  --selection: #204a68;
+  --winter-frost: #98d4c6;
+  --shadow-xs: 0 1px 2px rgb(0 4 12 / 0.30);
+  --shadow-sm: 0 4px 16px rgb(0 4 12 / 0.34);
+  --shadow-md: 0 12px 36px rgb(0 4 12 / 0.48);
+  --shadow-lg: 0 24px 70px rgb(0 4 12 / 0.68);
+  --shadow-hover: 0 10px 30px rgb(0 4 12 / 0.50), 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent);
+  --backdrop: rgb(4 9 18 / 0.72);
+  --caption-bg: rgb(10 19 34 / 0.64);
+  --caption-ink: #eaf4fc;
+  --caption-border: rgb(160 222 250 / 0.22);
+  --page-glow:
+    radial-gradient(ellipse 80% 50% at 74% -12%, rgb(100 186 238 / 0.15), transparent 64%),
+    radial-gradient(ellipse 56% 40% at 14% 4%, rgb(146 212 200 / 0.08), transparent 58%);
+  --code-bg: #080e1a;
+  --code-header: #0e1728;
+  --code-border: #1e314a;
+  --code-ink: #e6f0fa;
+  --code-muted: #7f99b8;
+  --code-hl: #15243b;
+  --syn-rose: #e6a6c2;
+  --syn-blue: #84d2f0;
+  --syn-sand: #ebd2a4;
+  --syn-lilac: #bfb2ef;
+  --syn-clay: #eba693;
+  --syn-mint: #8ad4c4;
+  --alert-note: #84d2f0;
+  --alert-tip: #8ad4c4;
+  --alert-important: #bfb2ef;
+  --alert-warning: #ebd2a4;
+  --alert-caution: #eb939e;
+  --heat-level-0: #152236;
+  --heat-level-1: color-mix(in srgb, var(--accent) 28%, var(--paper));
+  --heat-level-2: color-mix(in srgb, var(--accent) 52%, var(--paper));
+  --heat-level-3: color-mix(in srgb, var(--accent) 76%, var(--paper));
+  --heat-level-4: var(--accent);
+  --snow-bokeh: radial-gradient(circle, rgb(156 220 250 / 0.22) 0%, rgb(132 210 240 / 0.06) 45%, transparent 72%);
+  --snow-crystal: #9ed8f6;
+  --snow-powder: #e6f5ff;
 }
 
 :root[data-season=winter] {
-  --bg: var(--night-bg, #f3f6f6);
-  --paper: var(--night-paper, #fcfdfc);
-  --tint: var(--night-tint, #e3edee);
-  --line: var(--night-line, #c7d6d8);
-  --ink: var(--night-ink, #293e48);
-  --muted: var(--night-muted, #516872);
-  --accent: var(--night-accent, #346557);
-  --ice-crystal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath id='arm' d='M40 40V3m0 9-4-4m4 4 4-4m-4 14-8-8m8 8 8-8m-8 19L28 21m12 12 12-12'/%3E%3Cuse xlink:href='%23arm' transform='rotate(60 40 40)'/%3E%3Cuse xlink:href='%23arm' transform='rotate(120 40 40)'/%3E%3Cuse xlink:href='%23arm' transform='rotate(180 40 40)'/%3E%3Cuse xlink:href='%23arm' transform='rotate(240 40 40)'/%3E%3Cuse xlink:href='%23arm' transform='rotate(300 40 40)'/%3E%3C/g%3E%3C/svg%3E");
+  /* Winter Light — Frosted Porcelain Morning */
+  --bg: #f2f6fa;
+  --paper: #fbfdff;
+  --tint: #e3edf5;
+  --tint-hover: #d7e5f0;
+  --surface-glass: rgb(251 253 255 / 0.74);
+  --card-glass: rgb(251 253 255 / 0.60);
+  --card-glass-hover: rgb(251 253 255 / 0.80);
+  --glass-border: rgb(140 175 205 / 0.34);
+  --surface-highlight: rgb(255 255 255 / 0.92);
+  --line: #cad8e5;
+  --line-strong: #aec3d6;
+  --ink: #1b2c3b;
+  --ink-secondary: #395064;
+  --muted: #52697c;
+  --eyebrow-color: var(--accent);
+  --accent: #2a6a7d;
+  --accent-hover: #1e5364;
+  --accent-contrast: #ffffff;
+  --accent-soft: color-mix(in srgb, var(--accent) 11%, var(--paper));
+  --accent-line: color-mix(in srgb, var(--accent) 44%, var(--line));
+  --selection: #c5e2ee;
+  --winter-frost: #5f94a8;
+  --shadow-xs: 0 1px 2px rgb(16 36 56 / 0.05);
+  --shadow-sm: 0 2px 10px rgb(16 36 56 / 0.06);
+  --shadow-md: 0 10px 30px rgb(16 36 56 / 0.10);
+  --shadow-hover: 0 8px 24px rgb(24 58 88 / 0.11);
+  --caption-bg: rgb(14 27 42 / 0.62);
+  --caption-ink: #edf5fb;
+  --caption-border: rgb(210 236 250 / 0.24);
+  --page-glow:
+    radial-gradient(ellipse 80% 45% at 75% -12%, rgb(150 205 235 / 0.24), transparent 65%),
+    radial-gradient(ellipse 50% 35% at 15% 4%, rgb(165 215 218 / 0.14), transparent 60%);
+  --heat-level-0: #e2ecf4;
+  --heat-level-1: color-mix(in srgb, var(--accent) 30%, var(--paper));
+  --heat-level-2: color-mix(in srgb, var(--accent) 55%, var(--paper));
+  --heat-level-3: color-mix(in srgb, var(--accent) 80%, var(--paper));
+  --heat-level-4: var(--accent);
+  --snow-bokeh: radial-gradient(circle, rgb(135 190 222 / 0.24) 0%, rgb(135 190 222 / 0.06) 45%, transparent 72%);
+  --snow-crystal: #5d8fb0;
+  --snow-powder: #7da4be;
+
+  /* Three distinct crystalline ice masks */
+  --ice-crystal-1: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='black' stroke-width='1.55' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath id='a1' d='M40 40V4m0 9-4.2-4.2M40 13l4.2-4.2M40 22l-7.8-7.8M40 22l7.8-7.8M40 32l-10-10M40 32l10-10'/%3E%3Cuse xlink:href='%23a1' transform='rotate(60 40 40)'/%3E%3Cuse xlink:href='%23a1' transform='rotate(120 40 40)'/%3E%3Cuse xlink:href='%23a1' transform='rotate(180 40 40)'/%3E%3Cuse xlink:href='%23a1' transform='rotate(240 40 40)'/%3E%3Cuse xlink:href='%23a1' transform='rotate(300 40 40)'/%3E%3C/g%3E%3C/svg%3E");
+  --ice-crystal-2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='black' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='40,29 49.5,34.5 49.5,45.5 40,51 30.5,45.5 30.5,34.5'/%3E%3Cpath id='a2' d='M40 29V6m0 10-5-5m5 5 5-5M40 40V32'/%3E%3Cuse xlink:href='%23a2' transform='rotate(60 40 40)'/%3E%3Cuse xlink:href='%23a2' transform='rotate(120 40 40)'/%3E%3Cuse xlink:href='%23a2' transform='rotate(180 40 40)'/%3E%3Cuse xlink:href='%23a2' transform='rotate(240 40 40)'/%3E%3Cuse xlink:href='%23a2' transform='rotate(300 40 40)'/%3E%3C/g%3E%3C/svg%3E");
+  --ice-crystal-3: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='40' cy='40' r='5'/%3E%3Cpath id='a3' d='M40 35V8m-3 7 3-3 3 3M34 22l6-4 6 4'/%3E%3Cuse xlink:href='%23a3' transform='rotate(60 40 40)'/%3E%3Cuse xlink:href='%23a3' transform='rotate(120 40 40)'/%3E%3Cuse xlink:href='%23a3' transform='rotate(180 40 40)'/%3E%3Cuse xlink:href='%23a3' transform='rotate(240 40 40)'/%3E%3Cuse xlink:href='%23a3' transform='rotate(300 40 40)'/%3E%3C/g%3E%3C/svg%3E");
 
   &[data-theme=dark] { @include winter-night; }
   @media (prefers-color-scheme: dark) {
     &:not([data-theme=light]) { @include winter-night; }
   }
 
-  ::selection, #search-results mark {
-    color: var(--ink);
-    background: var(--night-selection, #c4dedc);
-  }
-
-  .brand-mark, .hero-copy { position: relative; }
-  .brand-mark::after, .hero-copy::after {
+  .brand-mark::after,
+  .hero-copy::after {
     content: "";
     position: absolute;
     pointer-events: none;
     background: currentColor;
-    -webkit-mask: var(--ice-crystal) center / contain no-repeat;
-    mask: var(--ice-crystal) center / contain no-repeat;
   }
   .brand-mark::after {
-    width: 17px;
-    height: 17px;
-    top: 1px;
-    right: -8px;
+    width: 15px;
+    height: 15px;
+    top: 0;
+    right: -10px;
     transform: rotate(14deg);
+    opacity: .9;
+    -webkit-mask: var(--ice-crystal-2) center / contain no-repeat;
+    mask: var(--ice-crystal-2) center / contain no-repeat;
   }
 
   .hero-copy {
     isolation: isolate;
     overflow: hidden;
-    background: linear-gradient(120deg, var(--tint) 38%, var(--paper) 138%);
-    box-shadow: inset 0 0 0 1px var(--line);
+    background:
+      radial-gradient(circle at 92% 8%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 46%),
+      linear-gradient(135deg, color-mix(in srgb, var(--paper) 95%, transparent) 0%, color-mix(in srgb, var(--tint) 94%, transparent) 100%);
   }
   .hero-copy::after {
     z-index: -1;
-    width: clamp(92px, 12vw, 178px);
+    width: clamp(104px, 13vw, 188px);
     aspect-ratio: 1;
-    top: -15px;
-    right: -18px;
+    top: -22px;
+    right: -20px;
     transform: rotate(13deg);
     color: var(--accent);
-    opacity: .16;
-  }
-  .hero-copy .eyebrow { color: var(--accent); }
-  .hero h1 {
-    font-family: Baskerville, "Songti SC", "Noto Serif CJK SC", SimSun, Georgia, serif;
-    font-style: normal;
-  }
-  .hero-image > span {
-    z-index: 1;
-    color: #e6edeb;
-    background: #20343de8;
-    border-inline-start: 2px solid #a9c9bf;
+    opacity: .14;
+    -webkit-mask: var(--ice-crystal-1) center / contain no-repeat;
+    mask: var(--ice-crystal-1) center / contain no-repeat;
   }
 
-  // Keep the large crystals behind the page and the fine snow above its illustrations.
+  /* Frosted winter card translucency lets snow crystals breathe behind the shell gaps */
+  .post-card,
+  .sidebar-inner > section,
+  .reading-sidebar .sidebar-inner,
+  .project-card,
+  .moment-card,
+  .bangumi-card,
+  .term-grid > a,
+  .archive-taxonomies,
+  .post-navigation a {
+    background: color-mix(in srgb, var(--paper) 91%, transparent);
+  }
+
+  /* Keep bokeh & large crystals behind the page and fine powder above illustrations */
   body:has(.winter-snow) { isolation: isolate; }
   .winter-snow {
     position: fixed;
@@ -99,38 +187,60 @@
   }
   .winter-snow > i {
     position: absolute;
-    top: -80px;
+    top: -110px;
     left: calc(var(--slot) * 100%);
     width: var(--flake-size);
     aspect-ratio: 1;
-    background: currentColor;
+    opacity: var(--flake-opacity, 1);
+    will-change: transform;
     animation: winter-fall var(--fall-duration) linear infinite;
     animation-delay: calc(-1 * var(--slot) * var(--fall-duration));
   }
 
-  .winter-snow--crystals {
-    --flake-size: 46px;
-    --fall-duration: 34s;
+  .winter-snow--bokeh {
     z-index: -1;
-    color: var(--night-blue, #578096);
-    opacity: .36;
+    --flake-size: 90px;
+    --fall-duration: 42s;
     > i {
-      -webkit-mask: var(--ice-crystal) center / contain no-repeat;
-      mask: var(--ice-crystal) center / contain no-repeat;
+      border-radius: 50%;
+      background: var(--snow-bokeh);
     }
   }
+
+  .winter-snow--crystals {
+    z-index: -1;
+    --flake-size: 40px;
+    --fall-duration: 32s;
+    color: var(--snow-crystal);
+    > i {
+      background: currentColor;
+      -webkit-mask: var(--ice-crystal-1) center / contain no-repeat;
+      mask: var(--ice-crystal-1) center / contain no-repeat;
+    }
+    > i:nth-child(3n+2) {
+      -webkit-mask-image: var(--ice-crystal-2);
+      mask-image: var(--ice-crystal-2);
+    }
+    > i:nth-child(3n) {
+      -webkit-mask-image: var(--ice-crystal-3);
+      mask-image: var(--ice-crystal-3);
+    }
+  }
+
   .winter-snow--powder {
     z-index: 2;
-    color: var(--night-ink, #83a4b2);
-    opacity: .55;
     --flake-size: 3px;
-    --fall-duration: 20s;
-    > i { border-radius: 50%; }
+    --fall-duration: 18s;
+    > i {
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--snow-powder) 0%, transparent 75%);
+    }
   }
 
   @media (max-width: 760px) {
-    .hero-copy::after { width: 84px; top: -6px; right: 5px; }
+    .hero-copy::after { width: 88px; top: -10px; right: 2px; }
     .winter-snow--crystals > i { width: calc(var(--flake-size) * .72); }
+    .winter-snow--bokeh > i { width: calc(var(--flake-size) * .72); }
     .winter-snow > i:nth-child(even) { display: none; }
   }
   @media (prefers-reduced-motion: reduce), print {
@@ -139,7 +249,8 @@
 }
 
 @keyframes winter-fall {
-  from { transform: translate(-8px, 0) rotate(-18deg); }
-  50% { transform: translate(12px, calc(50vh + 40px)) rotate(18deg); }
-  to { transform: translate(-4px, calc(100vh + 80px)) rotate(54deg); }
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg); }
+  33%  { transform: translate3d(var(--drift-x, 14px), calc(33vh + 30px), 0) rotate(calc(var(--spin, 90deg) * 0.35)); }
+  66%  { transform: translate3d(calc(var(--drift-x, 14px) * -0.45), calc(66vh + 60px), 0) rotate(calc(var(--spin, 90deg) * 0.7)); }
+  100% { transform: translate3d(calc(var(--drift-x, 14px) * 0.6), calc(100vh + 110px), 0) rotate(var(--spin, 90deg)); }
 }
