@@ -24,8 +24,11 @@ def sync(config, site, loaders=None):
         return []
     categories = config.get('categories', list(DEFAULT_SOURCES))
     sources = dict(DEFAULT_SOURCES, **config.get('sources', {}))
+    links = config.get('links', {})
     groups = {}
     for category in categories:
+        if category in DEFAULT_SOURCES and links.get(category):
+            continue
         provider = sources.get(category)
         if category not in DEFAULT_SOURCES or provider not in SUPPORTED or category not in SUPPORTED[provider]:
             raise ValueError(f'Unsupported culture source: {category}={provider}')

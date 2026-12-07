@@ -4,6 +4,7 @@
 {{- $articlesData := slice -}}
 {{- $dateFormat := $.Page.Site.Params.dateFormat | default "2006-01-02" -}}
 {{- range where .Page.Site.RegularPages "File.Path" "ne" $currentPath -}}
+  {{- if .Date.IsZero }}{{ continue }}{{ end -}}
   {{- $rawContent := .RawContent -}}
   {{- $postLinkCardPattern := `\{\{<\s*postLinkCard.*?>\}\}` -}}
   {{- $linkPattern := `\{\{<\s*link.*?>\}\}` -}}
@@ -338,9 +339,8 @@ var currentDate = new Date();
 
 function transformArticlesData(articlesData) {
   const dailyStats = articlesData.reduce((map, { date, wordcount }) => {
-    if (new Date(date) > currentDate) {
-      return map; // 忽略未来的日期
-    }
+    const articleDate = new Date(date);
+    if (!Number.isFinite(articleDate.getTime()) || articleDate > currentDate) return map;
     const entry = map.get(date) ?? { count: 0, post: 0 };
     return map.set(date, {
       count: entry.count + wordcount,

@@ -1,0 +1,24 @@
+mainSections: [posts, post]
+
+ruri:
+  season: winter
+  favicon: favicon_io/favicon.svg
+  friendsShuffle: false
+
+culture:
+  enable: false
+  categories: [book, anime, movie, music, game]
+  sources:
+    book: neodb
+    anime: bangumi
+    movie: neodb
+    music: neodb
+    game: neodb
+  bangumi:
+    username: ""
+    mode: live
+  neodb:
+    profile: ""
+  douban:
+    user: ""
+    exportFile: ""

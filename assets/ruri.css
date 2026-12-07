@@ -429,8 +429,36 @@ time, .stats b, .pagination, .archive-year > h2, .archive-month > h3, .music-pro
 }
 
 /* ==========================================================================
-   Homepage Hero & Featured Categories (Reference Design Language)
+   Homepage Announcement, Hero & Featured Categories
    ========================================================================== */
+
+.home-announcement {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin-block-start: 18px;
+  padding: 12px 16px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  background: var(--surface-glass);
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  box-shadow: inset 0 1px 0 var(--surface-highlight), var(--shadow-sm);
+  color: var(--ink);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.home-announcement > strong { color: var(--accent); }
+.home-announcement-content { flex: 1 1 15rem; min-width: 0; }
+.home-announcement-content > :first-child { margin-block-start: 0; }
+.home-announcement-content > :last-child { margin-block-end: 0; }
+.home-announcement-content a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+.home-announcement + .hero { margin-block-start: 18px; }
 
 .hero {
   display: grid;
@@ -1973,6 +2001,7 @@ dialog::backdrop {
   border-color: var(--line);
   color: var(--accent);
 }
+#floating-player button:disabled { cursor: not-allowed; color: var(--muted); }
 #music-tracks { list-style: none; margin: 0; padding: 0; }
 #music-tracks li + li { border-top: 1px solid var(--line); }
 #music-tracks button {

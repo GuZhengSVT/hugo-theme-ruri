@@ -55,6 +55,8 @@ social: []
 # social:
 #   - name: github
 #     url: https://github.com/your-name
+#   # 未指定 url 的邮箱条目使用当前语言的 email 参数。
+#   # Email entries without a url use the current language's email parameter.
 #   - name: email
 #     url: mailto:you@example.org
 
@@ -87,6 +89,14 @@ ruri:
   # 主标题下方细线处的出处文字。
   # Attribution on the rule below the main heading.
   homeSource: ""
+  # 首页公告支持 Markdown。省略语言键时使用 default，留空时隐藏。
+  # Homepage announcements support Markdown. Omit a language key to use the default, or leave it empty to hide it.
+  announcement:
+    default: ""
+    # en: ""
+    # zh-cn: ""
+    # zh-tw: ""
+    # ja: ""
   # 大图左下角原文和译文；无 banner 时不显示。
   # Original and translated captions at lower left of hero; requires banner.
   caption: ""
@@ -280,6 +290,10 @@ player:
 culture:
   enable: false
   categories: [book, anime, movie, music, game]
+  # 可为分类指定导航链接，构建时跳过该分类的数据同步。
+  # Link a category to a separate page and skip its collection sync.
+  # links:
+  #   book: reading-list/
   sources:
     book: neodb
     anime: bangumi

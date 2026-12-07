@@ -1,6 +1,7 @@
 {{ define "main" }}
 {{ $config := .Site.Params.culture | default dict }}
 {{ $categories := $config.categories | default (slice "book" "anime" "movie" "music" "game") }}
+{{ $links := $config.links | default dict }}
 {{ $category := .Params.cultureCategory | default "" }}
 {{ $enabled := and $config.enable (or (not $category) (in $categories $category)) }}
 {{ $defaults := dict "book" "neodb" "anime" "bangumi" "movie" "neodb" "music" "neodb" "game" "neodb" }}
@@ -16,7 +17,13 @@
   {{ else }}
     {{ with .Content }}<div class="prose" data-pagefind-body>{{ . }}</div>{{ end }}
     <nav class="culture-categories" aria-label="{{ i18n "culture_categories" }}">
-      {{ range $categories }}{{ with $.Site.GetPage (printf "/culture/%s" .) }}<a href="{{ .RelPermalink }}"{{ if eq $category .Params.cultureCategory }} aria-current="page"{{ end }}>{{ .Title }}</a>{{ end }}{{ end }}
+      {{ range $categories }}
+        {{ $link := index $links . }}
+        {{ with $.Site.GetPage (printf "/culture/%s" .) }}
+          {{ if $link }}<a href="{{ $link | relURL }}" target="_self">{{ .Title }}</a>
+          {{ else }}<a href="{{ .RelPermalink }}"{{ if eq $category .Params.cultureCategory }} aria-current="page"{{ end }}>{{ .Title }}</a>{{ end }}
+        {{ end }}
+      {{ end }}
     </nav>
     {{ if $category }}
       <div class="culture-panel" id="culture-{{ $category }}">

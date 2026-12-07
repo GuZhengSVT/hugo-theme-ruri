@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased
+## 1.0.0
+
+- Add multilingual Markdown announcements with shared defaults and per-language overrides.
+- Unify the winter and classic skins across the homepage, article pages, galleries, search, and floating player.
+- Add a project gallery with responsive covers, Markdown introductions, and detail dialogs.
+- Support localized email links and custom media collection destinations.
+- Add local demo screenshots and move detailed settings into a dedicated configuration guide.
 
 - Load resource links and their images on first expansion in the friend directory.
 

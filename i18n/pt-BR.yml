@@ -51,3 +51,4 @@ heat_map_card:
   words: palavra(s)
   total_articles: "$1 artigo(s), $2 palavra(s)"
 ruri_navigation_loading: "Carregando página…"
+ruri_announcement: "Aviso"
