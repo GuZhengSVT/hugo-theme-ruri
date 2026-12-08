@@ -22,6 +22,7 @@
   -}}
 {{- end -}}
 
+{{ $heat := resources.Get "heat-map.scss" | toCSS | resources.Copy "assets/css/heat-map.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ $heat.RelPermalink }}">
 <div id="heatmap"></div><div id="heatmap-tooltip" role="dialog" aria-label="{{ i18n "ruri_heat_details" }}"></div>
 <script data-page-script>
 (()=>{
@@ -64,10 +65,6 @@ function getTooltip(contributionDay, contributionDate) {
 
 // 全局tooltip元素
 var heatmapTooltip = document.getElementById("heatmap-tooltip");
-
-function hideTooltip() {
-  heatmapTooltip.style.display = 'none';
-}
 
 function tileClickHandler(event) {
   const tile = event.target;
@@ -134,24 +131,6 @@ function tileClickHandler(event) {
   heatmapTooltip.style.top = `${rect.top}px`;
   heatmapTooltip.style.display = 'block';
   heatmapTooltip.style.visibility = 'visible';
-  
-  // 添加关闭按钮事件监听
-
-  const closeBtn = heatmapTooltip.querySelector('.tooltip-close');
-  if (closeBtn) {
-    closeBtn.addEventListener('click', hideTooltip);
-  }
-  
-  // 点击其他地方关闭tooltip
-  document.addEventListener('click', function closeTooltipOnClickOutside(e) {
-    if (e.target.classList.contains('tile')) {
-      return;
-    }
-    if (!heatmapTooltip.contains(e.target) && e.target !== tile) {
-      hideTooltip();
-      document.removeEventListener('click', closeTooltipOnClickOutside);
-    }
-  });
 }
 
 function createCalendar(element, contributionData) {
@@ -242,10 +221,6 @@ function createCalendar(element, contributionData) {
         tile.dataset.date = c.date; // 添加日期数据
         tile.tabIndex = 0; tile.setAttribute('role','button'); tile.setAttribute('aria-label',tile.title); tile.addEventListener('click', tileClickHandler); tile.addEventListener('keydown', e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tile.click()}});
         
-        /** 不方便点击内部文章链接
-          tile.addEventListener('mouseenter', tileClickHandler);
-          tile.addEventListener('mouseleave', hideTooltip);
-        */
         tiles.push(tile);
         return [tiles, stats];
       },

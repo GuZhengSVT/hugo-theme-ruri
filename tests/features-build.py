@@ -28,6 +28,7 @@ updated=true
 license=true
 license_type="by-nc-sa"
 ''')
+ (s/'content/heatmap.md').write_text('---\ntitle: Heatmap\n---\n{{< heatMapCard >}}')
  fixtures={'default':[], 'override':['author: Article Author','license: by','article_copyright:','  content:','    title: false','    link: true'], 'off':['article_copyright:','  enable: false'],'legacy-off':['copyright: false']}
  for name,extra in fixtures.items():
   (s/'content'/f'{name}.md').write_text(chr(10).join(['---','title: '+name,'date: 2024-02-03','lastmod: 2025-04-05']+extra+['---','Text']))
@@ -49,9 +50,16 @@ license_type="by-nc-sa"
  assert 'class="site-totals"' not in default
  assert 'data-vendor="/blog/ruri/vendor/"' in default
  assert 'data-index="/blog/pagefind/pagefind.js"' in default
- for name, kind in [('ruri','css'), ('heat-map','css'), ('ruri','js'), ('features','js')]:
+ home=(s/'public/index.html').read_text()
+ index_url=re.search(r'data-candidates="(/blog/assets/posts/[^"]+\.json)"',home).group(1)
+ assert json.loads((s/'public'/index_url.removeprefix('/blog/')).read_text()) == []
+ assert '/assets/css/heat-map.' not in default
+ for name, kind in [('ruri','css'), ('ruri','js'), ('features','js')]:
   url=re.search(r'/blog/assets/'+kind+'/'+name+r'\.min\.[a-f0-9]+\.'+kind,default).group(0)
   assert (s/'public'/url.removeprefix('/blog/')).is_file(),url
+ heat=(s/'public/heatmap/index.html').read_text()
+ heat_url=re.search(r'/blog/assets/css/heat-map\.min\.[a-f0-9]+\.css',heat).group(0)
+ assert (s/'public'/heat_url.removeprefix('/blog/')).is_file()
  assert not list((s/'public').glob('*.css')) and not list((s/'public').glob('*.js'))
  print('PASS copyright defaults, article overrides, false switches, footer switch, subpath URLs')
 

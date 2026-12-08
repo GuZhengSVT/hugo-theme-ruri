@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.1
+
+- Serve one cacheable article index per language and load it when the random or popular tab is first opened.
+- Cache footer statistics and interface translations per language, and skip article totals when the footer counter is disabled.
+- Move the mobile table of contents into the shared script and keep nested links visible after in-page navigation and viewport changes.
+- Fetch lyrics only during playback when lyrics are enabled, cancel requests on track changes, and reuse previously loaded lyrics.
+- Load heatmap styles only where the heatmap appears and remove its dismissal listener when leaving the page.
+
 ## 1.0.0
 
 - Add multilingual Markdown announcements with shared defaults and per-language overrides.

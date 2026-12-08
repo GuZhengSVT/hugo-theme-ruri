@@ -2,7 +2,7 @@
 
 Ruri 是一个以阅读为中心的 Hugo 个人博客主题。宽松的排版、磨砂玻璃细节和响应式布局，让首页、文章和归档保持一致。名字取自日语的「琉璃」。
 
-[主题版本 1.0.0](https://github.com/GuZhengSVT/hugo-theme-ruri/releases/tag/v1.0.0) · [在线演示](https://www.guzhengsvt.cn/) · [配置指南](CONFIGURATION.md) · [English](README.en.md)
+[主题版本 1.0.1](https://github.com/GuZhengSVT/hugo-theme-ruri/releases/tag/v1.0.1) · [在线演示](https://www.guzhengsvt.cn/) · [配置指南](CONFIGURATION.md) · [English](README.en.md)
 
 ![Ruri 本地演示首页，使用冬季皮肤和浅色模式](docs/screenshots/home-light.webp)
 
@@ -50,14 +50,14 @@ hugo mod init example.org/my-blog
 ~~~
 
 ~~~sh
-hugo mod get github.com/GuZhengSVT/hugo-theme-ruri@v1.0.0
+hugo mod get github.com/GuZhengSVT/hugo-theme-ruri@v1.0.1
 ~~~
 
 ### Git 子模块
 
 ~~~sh
 git submodule add https://github.com/GuZhengSVT/hugo-theme-ruri.git themes/ruri
-git -C themes/ruri checkout v1.0.0
+git -C themes/ruri checkout v1.0.1
 git add .gitmodules themes/ruri
 ~~~
 

@@ -1,0 +1,12 @@
+{{- $totalWords := 0 -}}
+{{- $totalMinutes := 0 -}}
+{{- if .Site.Params.footer.count -}}
+  {{- range where .Site.RegularPages "Type" "in" .Site.MainSections -}}
+    {{- $totalWords = add $totalWords .WordCount -}}
+    {{- $totalMinutes = add $totalMinutes .ReadingTime -}}
+  {{- end -}}
+{{- end -}}
+<footer class="shell site-footer">
+  <div>© {{ with .Site.Params.footer.since }}{{ . }}–{{ end }}{{ now.Year }} {{ .Site.Params.author }}<br><small>{{ if .Site.Params.footer.powered }}Hugo / ruri · {{ end }}{{ .Site.Params.ruri.footerText }}{{ if .Site.Params.footer.count }}<span class="site-totals"> · {{ $totalWords }} {{ i18n "ruri_words" }} · {{ $totalMinutes }} {{ i18n "ruri_minutes" }}</span>{{ end }}</small></div>
+  <div>{{ if .Site.Params.search_visits.enable }}{{ if fileExists "static/search-visits.json" }}{{ with os.ReadFile "static/search-visits.json" | transform.Unmarshal }}<small class="visits">{{ i18n "search_visits.weekly" }} {{ .totals.weekly }} · {{ i18n "search_visits.yearly" }} {{ .totals.yearly }} · {{ i18n "search_visits.total" }} {{ .totals.total }}<br>{{ i18n "search_visits.updated" }} {{ .updatedAt }}</small>{{ end }}{{ end }}{{ end }}</div>
+</footer>

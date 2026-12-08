@@ -1,5 +1,5 @@
 name = "ruri"
-version = "1.0.0"
+version = "1.0.1"
 license = "MIT"
 licenselink = "https://github.com/GuZhengSVT/hugo-theme-ruri/blob/main/LICENSE"
 description = "A minimal, flat personal journal with multilingual support and a persistent music player."

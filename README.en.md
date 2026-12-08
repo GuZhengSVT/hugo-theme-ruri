@@ -2,7 +2,7 @@
 
 Ruri is a Hugo theme for personal blogs, built around the reading experience. Generous spacing, frosted glass details, and responsive layouts tie the homepage, articles, and archives together. Its name comes from the Japanese word for lapis lazuli.
 
-[Version 1.0.0](https://github.com/GuZhengSVT/hugo-theme-ruri/releases/tag/v1.0.0) · [Live demo](https://www.guzhengsvt.cn/) · [Configuration](CONFIGURATION.md) · [简体中文](README.md)
+[Version 1.0.1](https://github.com/GuZhengSVT/hugo-theme-ruri/releases/tag/v1.0.1) · [Live demo](https://www.guzhengsvt.cn/) · [Configuration](CONFIGURATION.md) · [简体中文](README.md)
 
 ![Ruri’s local demo homepage with the winter skin in light mode](docs/screenshots/home-light.webp)
 
@@ -50,14 +50,14 @@ Add the import to your site’s `hugo.toml`.
 ~~~
 
 ~~~sh
-hugo mod get github.com/GuZhengSVT/hugo-theme-ruri@v1.0.0
+hugo mod get github.com/GuZhengSVT/hugo-theme-ruri@v1.0.1
 ~~~
 
 ### Git submodule
 
 ~~~sh
 git submodule add https://github.com/GuZhengSVT/hugo-theme-ruri.git themes/ruri
-git -C themes/ruri checkout v1.0.0
+git -C themes/ruri checkout v1.0.1
 git add .gitmodules themes/ruri
 ~~~
 
