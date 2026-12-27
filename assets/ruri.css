@@ -1135,7 +1135,8 @@ time, .stats b, .pagination, .archive-year > h2, .archive-month > h3, .music-pro
   margin: 24px 0;
   color: var(--ink-secondary);
 }
-.article-copyright p { margin: 5px 0; }
+.article-copyright p { margin: 5px 0; overflow-wrap: anywhere; }
+.article-copyright a, .site-footer a { text-decoration: underline; text-underline-offset: 0.18em; }
 .article-tags { margin: 28px 0; }
 .sponsor {
   font-size: 13px;

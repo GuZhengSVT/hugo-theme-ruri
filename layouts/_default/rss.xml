@@ -4,7 +4,18 @@
 {{- $showFullContent := .Site.Params.rss.showFullContent | default false }}
 {{- $showCopyright := .Site.Params.rss.showCopyright | default false }}
 {{- $currentLanguage := .Language.Lang | default "en" }}
-{{- $copyright := .Site.Copyright | default "" -}}{{- with .Site.Params.article_copyright.content.license_type -}}{{- $copyright = i18n "article_copyright.license_content" (. | upper) -}}{{- end -}}
+{{- $copyright := .Site.Copyright | default "" -}}
+{{- with .Site.GetPage "/license" -}}
+  {{- $copyright = printf "%s %s" (i18n "article_copyright.policy") .Permalink -}}
+{{- else -}}
+  {{- with .Site.Params.article_copyright.content.license_type -}}
+    {{- $label := . -}}
+    {{- if in (slice "by" "by-sa" "by-nd" "by-nc" "by-nc-sa" "by-nc-nd") . -}}
+      {{- $label = printf "CC %s 4.0" (upper .) -}}
+    {{- end -}}
+    {{- $copyright = i18n "article_copyright.license_content" $label -}}
+  {{- end -}}
+{{- end -}}
 
 {{- /* 确定页面上下文 */ -}}
 {{- $pctx := . }}
@@ -23,7 +34,7 @@
 {{- end }}
 
 {{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
     <title>{{ if eq .Title .Site.Title }}{{ .Site.Title }}{{ else }}{{ with .Title }}{{ . }} on {{ end }}{{ .Site.Title }}{{ end }}</title>
     <link>{{ .Permalink }}</link>
@@ -44,7 +55,12 @@
 
     {{ range $pages }}
     {{- /* 构建多语言文章头部 */ -}}
-    {{- $articleHeaderI18n := i18n "rss.author" (dict "name" $authorName "email" $authorEmail) -}}
+    {{- $credit := partial "helpers/article-credit.html" . -}}
+    {{- $siteAuthor := and (eq $credit.name $authorName) (not .Params.excerpt_source) -}}
+    {{- $articleHeaderI18n := printf "%s %s" $credit.label ($credit.name | htmlEscape) -}}
+    {{- if and $siteAuthor $authorEmail -}}
+      {{- $articleHeaderI18n = i18n "rss.author" (dict "name" $credit.name "email" $authorEmail) -}}
+    {{- end -}}
     {{- $articleHeader := printf "<![CDATA[<h1>%s</h1><p>%s</p>" .Title $articleHeaderI18n -}}
 
     {{- /* 构建多语言文章尾部 */ -}}
@@ -61,7 +77,9 @@
       <title>{{ .Title }}</title>
       <link>{{ .Permalink }}</link>
       <pubDate>{{ .PublishDate.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>
-      {{ with $authorEmail }}<author>{{ . }}{{ with $authorName }} ({{ . }}){{ end }}</author>{{ end }}
+      {{ if .Params.excerpt_source }}<dc:contributor>{{ $credit.name }}</dc:contributor>
+      {{ else if and $siteAuthor $authorEmail }}<author>{{ $authorEmail }} ({{ $credit.name }})</author>
+      {{ else if $credit.name }}<dc:creator>{{ $credit.name }}</dc:creator>{{ end }}
       <guid>{{ .Permalink }}</guid>
       <description>
         {{ $articleHeader | safeHTML }}

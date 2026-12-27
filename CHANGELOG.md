@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0
+
+- Link a localized license page from the footer, article notices and RSS. Set `layout: license` for a policy page without article metadata.
+- Credit compilers and identify sources on excerpt pages. Keep the original work outside the site's default article license.
+- Support an optional code license and a link to its terms on articles containing code. Sites choose their own terms.
+- Respect article authors in RSS, including multiple authors. Use a contributor credit for compilations and show the full default CC 4.0 label in feeds without a policy page.
+- Link the article title to the original when both title and permalink are enabled.
+
 ## 1.0.1
 
 - Serve one cacheable article index per language and load it when the random or popular tab is first opened.

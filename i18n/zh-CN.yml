@@ -44,6 +44,12 @@ article_copyright:
   date: 本文发布时间：
   updated: 本文更新时间：
   license: 本文版权：
+  compiler: "选编："
+  source: "出处："
+  excerpt: "原作及译文按各自权利状态使用，本站不另行授权。"
+  excluded: "引文及第三方素材除外。"
+  code: "原创代码默认采用"
+  policy: "各篇文章的许可和出处见文末。使用范围详见"
   license_content: 本博客所有文章除特别声明外，均采用 {{ . }} 许可协议。转载请注明出处！
 
 rss:

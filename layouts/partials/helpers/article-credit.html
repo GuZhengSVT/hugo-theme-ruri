@@ -1,0 +1,7 @@
+{{- $name := .Site.Params.article_copyright.author | default .Site.Params.author | default "" -}}
+{{- with .Params.article_copyright }}{{ if reflect.IsMap . }}{{ $name = .author | default $name }}{{ end }}{{ end -}}
+{{- $name = .Params.author | default $name -}}
+{{- if reflect.IsSlice $name }}{{ $name = delimit $name " / " | string }}{{ end -}}
+{{- $label := i18n "article_copyright.author" -}}
+{{- if .Params.excerpt_source }}{{ $label = i18n "article_copyright.compiler" }}{{ end -}}
+{{- return (dict "name" $name "label" $label) -}}

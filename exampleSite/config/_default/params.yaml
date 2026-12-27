@@ -200,6 +200,10 @@ article_copyright:
     # 文章 license/license_type 可覆盖；支持自定义文本。
     # Page license/license_type overrides this; custom text is supported.
     license_type: by-nc-sa
+    # 可选。创建 /license/ 页面后按需启用，确保锚点与页面标题一致。
+    # Optional. Add /license/ first and match its heading anchor.
+    # code_license: MIT
+    # code_license_url: "#code"
 outdate:
   # 旧文章提示，仅 mainSections 内文章。
   # Stale-post notice for mainSections only.

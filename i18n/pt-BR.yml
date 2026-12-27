@@ -40,6 +40,12 @@ article_copyright:
   date: "Publicado em: "
   updated: "Atualizado em: "
   license: "Licença: "
+  compiler: "Seleção: "
+  source: "Fonte: "
+  excerpt: "As obras e traduções mantêm suas condições de uso. Este site não concede direitos adicionais."
+  excluded: "Citações e materiais de terceiros estão excluídos."
+  code: "Licença padrão do código original: "
+  policy: "Consulte os créditos de cada artigo e as condições de uso em"
   license_content: "Todos os artigos deste blog estão licenciados sob {{ . }} salvo indicação em contrário. Por favor, indique a fonte ao reproduzir!"
 
 rss:

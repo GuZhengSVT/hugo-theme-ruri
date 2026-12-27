@@ -44,6 +44,12 @@ article_copyright:
   date: "Published: "
   updated: "Updated: "
   license: "License: "
+  compiler: "Compiled by:"
+  source: "Source:"
+  excerpt: "The original works and translations retain their own terms. This site grants no additional rights."
+  excluded: "Quotations and third-party material are excluded."
+  code: "Default license for original code:"
+  policy: "For licenses and credits, see each article and the site policy at"
   license_content: "All articles on this blog are licensed under the {{ . }} license agreement unless otherwise stated. Please indicate the source when reprinting!"
 
 rss:

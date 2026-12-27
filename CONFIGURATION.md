@@ -190,6 +190,42 @@ Point `waline.serverURL` to your own service and localize the heading with `comm
 
 Use `article_copyright.enable` and `article_copyright.content` for the copyright block. Page authors and `license` or `license_type` override site defaults. Configure feed length and content with `rss.limit`, `rss.showFullContent`, and `rss.showCopyright`. `show_update_time` displays the article update date, and `outdate` can show a stale-post notice based on `lastmod`. [Parameter reference](exampleSite/config/_default/params.yaml)
 
+### 文章、摘录与代码许可 / Articles, excerpts and code
+
+在 `content/license/index.md` 中写本站的授权范围，设置 `title` 和 `layout: license`。多语言站点分别创建 `index.zh-cn.md`、`index.en.md` 等。主题会在当前语言的页脚、文章版权区块和 RSS 频道中链接该页。未创建许可页时，RSS 继续沿用站点的默认许可。开启 `title` 与 `link` 后，版权区块内的标题链接到原文。
+
+Write the site policy in `content/license/index.md` with a title and `layout: license`. For multilingual sites, add files such as `index.zh-cn.md` and `index.en.md`. The footer, article notice and RSS channel link to the localized policy. Without a policy page, feeds retain the site default. Enable both `title` and `link` to link the title to the original.
+
+~~~yaml
+# config/_default/params.yaml
+article_copyright:
+  enable: true
+  content:
+    author: true
+    title: true
+    link: true
+    license: true
+    license_type: by-nc-sa
+    code_license: MIT
+    code_license_url: "#code"
+rss:
+  showCopyright: true
+~~~
+
+上例仅用于演示。代码许可默认关闭。启用时，在许可页写明代码授权范围，并添加带锚点的标题（如 `## 代码 {#code}`），也可以把 `code_license_url` 设为完整 URL。只有当前语言含许可页且正文含代码时，文章版权区块才显示该项。可用文章的 `article_copyright.content.code_license: false` 关闭。
+
+The example shows one possible policy. Code notices are off by default. Define the scope on the policy page and add a heading such as `## Code {#code}`, or set `code_license_url` to an absolute URL. The notice requires a localized policy page and code in the article. Set `article_copyright.content.code_license: false` on an individual page to hide it.
+
+~~~yaml
+# 摘录文章的 front matter / Front matter for a compilation
+author: "Editor"
+excerpt_source: "Original author, title and edition"
+~~~
+
+填写 `excerpt_source` 后，`author` 表示选编者。网页和 RSS 均显示出处，省略正文和代码许可。RSS 用 `dc:contributor` 标记选编者，用 `dc:creator` 标记另行指定的作者。普通文章仍可用 `license: by-nc-nd` 等值覆盖默认许可。
+
+With `excerpt_source`, the author is credited as compiler. The page and feed show the source and omit text and code licenses. RSS credits the compiler with `dc:contributor` and a distinct author with `dc:creator`. Regular articles can override site defaults with a value such as `license: by-nc-nd`.
+
 ## 音乐播放器 / Music player
 
 ~~~yaml
